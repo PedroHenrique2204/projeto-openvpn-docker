@@ -1,0 +1,61 @@
+services:
+
+  openvpn:
+    image: kylemanna/openvpn
+    container_name: openvpn-server
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "1194:1194/udp"
+    volumes:
+      - ./openvpn-data:/etc/openvpn
+    restart: unless-stopped
+    networks:
+      - vpn_public
+      - vpn_private
+
+  mariadb:
+    image: mariadb:11
+    container_name: mariadb
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: empresa
+      MYSQL_USER: pedro
+      MYSQL_PASSWORD: pedro123
+    volumes:
+      - ./mariadb/init.sql:/docker-entrypoint-initdb.d/init.sql
+    expose:
+      - "3306"
+    networks:
+      - vpn_private
+
+  cliente:
+    build:
+      context: ./cliente
+
+    container_name: cliente-vpn
+
+    stdin_open: true
+    tty: true
+
+    cap_add:
+      - NET_ADMIN
+
+    devices:
+      - /dev/net/tun:/dev/net/tun
+
+    volumes:
+      - ./cliente:/cliente
+
+    command: bash
+
+    networks:
+      - vpn_public
+
+networks:
+  vpn_public:
+    driver: bridge
+
+  vpn_private:
+    driver: bridge

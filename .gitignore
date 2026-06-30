@@ -1,0 +1,19 @@
+# Arquivos temporários
+*.log
+*.tmp
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Cache Python
+__pycache__/
+
+# Certificados e chaves privadas do OpenVPN
+openvpn-data/pki/private/
+openvpn-data/pki/reqs/
+openvpn-data/pki/safessl-easyrsa.cnf
+openvpn-data/pki/index.txt.attr.old
+openvpn-data/pki/index.txt.old
+openvpn-data/pki/serial.old
+
